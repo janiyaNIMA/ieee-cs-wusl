@@ -1,0 +1,120 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 70px;
+  box-sizing: border-box;
+  padding: 0 24px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.menuWrapper { position: relative; }
+
+.menuButton {
+  color: #f39200;
+  border: none;
+  border-color: transparent;
+  background: #fff8ef;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  min-width: 74px;
+  height: 38px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #f39200;
+    background: #fffbf5;
+  }
+
+  &:global(.MuiButton-outlined) {
+    border: none;
+    font-family: inherit;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.menuButtonOpen {
+  color: #f39200;
+  border: none;
+  background: #fffbf5;
+}
+
+.popper { z-index: 1300; }
+
+.paper {
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 2px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08),
+    0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.menuList { background: #fff; }
+
+.menuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13.5px 20px;
+  background: transparent;
+  color: #111;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  transition: color 0.15s ease;
+
+  &:hover {
+    background: transparent;
+    color: #f39200;
+  }
+
+  &:focus-visible {
+    background: rgba(243, 146, 0, 0.06);
+    outline: none;
+  }
+}
+
+.menuItemActive {
+  color: #f39200;
+  font-weight: 600;
+}
+
+.divider { border-color: #f3f4f6; }
+
+.menuIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .navbar { height: 60px; padding: 0 16px; }
+  .logo { height: 44px; }
+}

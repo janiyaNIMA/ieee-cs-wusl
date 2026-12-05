@@ -1,0 +1,138 @@
+.teamSection {
+  width: 100%;
+  min-height: calc(100dvh - 70px);
+  display: flex;
+  align-items: center;
+  background: #fbfcfd;
+  padding: clamp(24px, 4vh, 48px) 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(92%, 1400px);
+  margin: 0 auto;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(18px, 3vh, 32px);
+}
+
+.title {
+  margin: 0;
+  color: #111;
+  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.titleLine {
+  display: block;
+}
+
+.accentDot {
+  color: #f39200;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, 188px);
+  grid-auto-columns: 150px;
+  gap: 18px 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 14px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-rows: repeat(2, 154px);
+    grid-auto-columns: 138px;
+  }
+}
+
+.memberCard {
+  width: 150px;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    width: 138px;
+  }
+}
+
+.memberImage {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #eaecf0;
+  background: #f8fafc;
+
+  @media (max-width: 768px) {
+    width: 138px;
+    height: 138px;
+  }
+}
+
+.memberDetails {
+  margin-top: 8px;
+}
+
+.memberName {
+  margin: 0;
+  color: #111;
+  font-size: clamp(0.72rem, 1vw, 0.88rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.memberTitle {
+  margin: 3px 0 0;
+  color: #f39200;
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.controlsRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.navArrowBtn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #fff !important;
+  color: #111 !important;
+
+  &:hover:not(:disabled) {
+    background: #111 !important;
+    border-color: #111 !important;
+    color: #fff !important;
+  }
+
+  &:disabled {
+    opacity: 0.3 !important;
+  }
+}

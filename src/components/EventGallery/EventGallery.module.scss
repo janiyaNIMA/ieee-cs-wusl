@@ -1,0 +1,232 @@
+.gallerySection {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 70px);
+  height: calc(100dvh - 70px);
+  min-height: calc(100dvh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fbfcfd;
+  padding: clamp(12px, 2vh, 24px) 0;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    height: auto;
+    min-height: calc(100dvh - 70px);
+  }
+
+  @media (max-width: 600px) {
+    height: auto;
+    min-height: calc(100dvh - 60px);
+    overflow: visible;
+  }
+}
+
+.container {
+  width: min(92%, 1400px);
+  height: 100%;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 3. Section Header */
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(12px, 2vh, 22px);
+  flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+}
+
+.headingWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #111111;
+}
+
+.titleLine {
+  display: block;
+}
+
+.accentDot {
+  color: #F39200;
+  display: inline-block;
+}
+
+.archiveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid rgba(17, 17, 17, 0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    color: #F39200;
+    border-color: #F39200;
+    transform: translateX(2px);
+  }
+}
+
+/* 4. Gallery Controls */
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.controlsInstruction {
+  font-size: clamp(0.68rem, 1vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #F39200;
+  }
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navArrowBtn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  transition: all 0.2s ease !important;
+
+  &:hover:not(:disabled) {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #ffffff !important;
+    transform: scale(1.04);
+  }
+
+  &:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+  }
+}
+
+/* 5 & 6. Cards Track & Layout */
+.cardsTrackContainer {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.cardsTrack {
+  display: flex;
+  gap: clamp(14px, 1.8vw, 24px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 14px 4px;
+  margin: 0;
+  list-style: none;
+  scroll-behavior: smooth;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbars cleanly */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  @media (max-width: 768px) {
+    padding-bottom: 10px;
+  }
+}
+
+.cardsTrack.isDragging {
+  scroll-behavior: auto;
+  cursor: grabbing;
+}
+
+.cardItemWrapper {
+  flex: 0 0 clamp(280px, 24vw, 360px);
+  max-width: 380px;
+  box-sizing: border-box;
+
+  @media (max-width: 1100px) {
+    flex: 0 0 clamp(260px, 34vw, 320px);
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 clamp(240px, 42vw, 290px);
+  }
+
+  @media (max-width: 500px) {
+    flex: 0 0 78vw;
+    min-width: 250px;
+    max-width: 300px;
+  }
+}
+
+/* EventCard specific classes */
+.cardMotionWrapper {
+  height: 100%;
+}
+
+.eventCard {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.imageContainer {
+  background-color: #e2e8f0;
+}
