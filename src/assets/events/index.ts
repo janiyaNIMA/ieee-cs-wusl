@@ -5,6 +5,6 @@ export { default as spectrum } from './spectrum-2025/banner.jpg';
 export { default as byteAndBuild } from './byte-and-build/banner.jpeg';
 export { default as ignitron } from './ignitron/banner.jpeg';
 export { default as ignitron2 } from './ignitron/gallery-01.jpeg';
-export { default as humanix } from './humanix/banner.png';
+export { default as humanix } from './humanix/banner.jpeg';
 export { default as mazeRunner } from './maze-runner-2026/banner.png';
 export { default as wistem } from './wistem-2026/banner.png';
